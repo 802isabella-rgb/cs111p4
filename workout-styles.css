@@ -1,0 +1,375 @@
+/* CS 111 p4 Isabella Souza Workout app CSS */
+/*yikes */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #141414;
+}
+
+h1 {
+  color: #388a5a;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #388a5a;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Tab bar styles */
+.tab-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-content {
+  display: none;
+  padding: 16px;
+  border: 1px solid #ccc;
+}
+
+.tab-button {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.tab-button.active {
+  background-color: #4CAF50;
+  font-weight: bold;
+}
+
+.container {
+  text-align: center;
+  width: 80%;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.app-description {
+  background-color: #4a4a4a;
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  text-align: left;
+  border-left: 4px solid #388a5a;
+}
+
+.input-container {
+  margin: 20px 0;
+}
+
+.input-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+input, select {
+  padding: 8px;
+  margin: 5px 0;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* drop down selection list CSS Starts */
+
+.multi-select {
+  position: relative;
+  width: 320px;
+}
+
+.select-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: left;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: text;
+  background: #fff;
+}
+
+.select-box:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pill button {
+  border: none;
+  background: none;
+  color: #1d4ed8;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 80px;
+  font-size: 16px;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: none;
+  z-index: 10;
+}
+
+.dropdown-list.open {
+  display: block;
+}
+
+.dropdown-list li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown-list li:hover {
+  background: #f1f5f9;
+}
+
+/* drop down selection list CSS ends */
+
+#intensity-input {
+  width: 15%;
+  min-width: 100px;
+  text-align: center;
+}
+
+#exercise-amount-input {
+  width: 15%;
+  min-width: 220px;
+  text-align: center;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#clear-input-button {
+  background-color: #f44336;
+}
+
+#random-task-button {
+  background-color: #3498db;
+}
+
+#clear-workout-button {
+  background-color: #de8500;
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+.workout-container {
+  margin-top: 30px;
+  width: 100%;
+  text-align: left;
+}
+
+.workout-container h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.workout-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  max-height: 400px;
+  min-height: 100px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.workout-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exercise-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.exercise-name {
+  font-size: 16px;
+  color:#cbd5e1;
+  margin-bottom: 4px;
+}
+
+
+
+.priority-indicator {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.priority-1 {
+  background-color: #e74c3c;
+}
+
+.priority-2 {
+  background-color: #f39c12;
+}
+
+.priority-3 {
+  background-color: #3498db;
+}
+
+.priority-4 {
+  background-color: #2ecc71;
+}
+
+.priority-5 {
+  background-color: #95a5a6;
+}
+
+.workout-item:hover {
+  background-color: #363636;
+}
+
+.workout-item:last-child {
+  border-bottom: none;
+}
+
+.delete-button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-button:hover {
+  background-color: #d32f2f;
+}
+
+.start-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.start-button:hover {
+  background-color: #45a049;
+}   
+
+.pause-button {
+  background-color: #f39c12;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.pause-button:hover {
+  background-color: #e67e22;
+}
+
+.stop-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.stop-button:hover {
+  background-color: #c0392b;
+}
+
+#timer {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 20px 0;
+  color: #e4e4e4;
+}
+
+#roundLabel, #currentExercise {
+  font-size: 18px;
+  margin: 10px 0;
+  color: #d9cc46;
+}

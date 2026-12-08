@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIIT Workout Plan Generator</title>
+    <link rel="stylesheet" href="workout-styles.css">
+  </head>
+
+  <body>
+    <!--website title-->
+    <div class="container">
+      <h1>Workout Plan Generator & Tabata</h1>
+      
+      <!--website description-->
+      <div class="app-description">
+        <p>This app helps organize and generate a High Intensity Interval Training (HIIT) workout plan that meets your exercise goals for the day. Click what part of the body you want to workout, how many exercises you wish to do, and type in what weights you have and the app will automatically create a HIIT workout plan. This plan cycles through exercises focused on different muscles, says when to use weights, and tells you when to rest and for how long.</p>
+        <p>Use the "Tabata Timer" tab to start your exercise.</p>
+      </div>
+
+      <!--website tabs-->
+      <div class="tab-bar">
+        <button class="tab-button active" onclick="openTab(event, 'Tab1')">Workout Generator</button>
+        <button class="tab-button active" onclick="openTab(event,'Tab2')">Tabata Timer</button>
+      </div>
+
+      <!--Tab 1: Workout Generator-->
+      <div id="Tab1" class="tab-content" style="display:block;">
+
+        <h2> Workout Generator Tab</h2>
+
+        <!--Workout Generator Inputs-->
+        <div class="input-container">
+          <div class="input-group">
+            <div class="multi-select" id="tagSelect">
+              <div class="select-box" id="selectBox">
+                <input type="text" class="search-input" id="searchInput" placeholder="Select muscle groups">
+              </div>
+              <ul class="dropdown-list" id="dropdownList"></ul>
+            </div>
+            <input type="text" id="exercise-amount-input" placeholder="# of exercises per muscle group..." maxlength="1">
+            <select id="intensity-input" placeholder="Intensity">
+              <option value="" disabled selected>Intensity</option>
+              <option value="1">Beginner</option>
+              <option value="2">Intermediate</option>
+              <option value="3">Advanced</option>
+            </select>
+          </div>
+
+          <!--Workout Generator action buttons-->
+          <div class="button-group">
+            <button id="generate-button" onclick="randomWorkoutGenerator()">Generate Workout</button>
+            <button id="clear-input-button" onclick="clearInput()">Clear Input</button>
+          </div>
+        </div>
+
+        <!--Generated Workout List-->
+        <div class="workout-container">
+          <h2>Your Workout <button id="clear-workout-button" onclick="clearTasks()">Clear Workout</button></h2>
+          <ul id="workout-list" class="workout-list"></ul>
+       </div>
+
+      </div>
+
+
+      <!--Tab 2: High Intensity Interval Training Tabata Timer-->
+      <div id="Tab2" class="tab-content">
+
+        <h2>Tabata Timer</h2>
+
+        <div class="timer-container">
+          <h2 id="phaseLabel">WORK</h2>
+           <div class="timer-display">
+            <span id="timer">00:00</span>
+          </div>
+          <p id="roundLabel">Round 1 of 8</p>
+          <h3 id="currentExercise">Exercise: Ready</h3>
+          <div class="timer-controls">
+            <button id="start-button" onclick="startTimer()">Start</button>
+            <button id="pause-button" onclick="pauseTimer()">Pause</button>
+            <button id="reset-button" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+
+
+      </div>
+
+  </body>
+  <script src="workout.js"></script>
+</html>
